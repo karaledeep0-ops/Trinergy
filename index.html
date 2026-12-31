@@ -4,325 +4,555 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DAILY TRINERGY STATUS</title>
-
 <style>
 :root {
-    --primary: #005A9C;
-    --primary-dark: #004070;
-    --success: #28a745;
-    --whatsapp: #25D366;
-    --bg-color: #f4f7fa;
-    --card-bg: #ffffff;
-    --text-main: #2c3e50;
-    --border-color: #d1d8e0;
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --primary-bg: #eff6ff;
+    --success: #059669;
+    --success-bg: #d1fae5;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --whatsapp: #16a34a;
+    --whatsapp-hover: #15803d;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
 }
 
-body{
-    background: var(--bg-color);
-    color: var(--text-main);
-    padding: 16px;
+body {
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.5;
+    padding-bottom: 100px;
 }
 
-.container{
-    max-width: 900px;
-    width: 100%;
-    margin: auto;
-    background: var(--card-bg);
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    padding: 20px;
+/* Sticky Top Header */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(15, 23, 42, 0.04);
 }
 
-.header{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color:white;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 10px rgba(0,90,156,0.2);
+.top-bar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
-.header-left{
-    flex:1;
-    text-align:left;
-    min-width: 200px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.header h1{
-    font-size:24px;
-    letter-spacing: 0.5px;
+.brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    box-shadow: 0 0 0 4px var(--primary-bg);
 }
 
-.header-right{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.brand h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
 }
 
-.header-right label {
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.date-picker-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.date-picker-wrap label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.date-picker-wrap input[type="date"] {
+    border: none;
+    background: transparent;
     font-size: 14px;
     font-weight: 600;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
 }
 
-.header-right input[type="date"]{
-    padding:8px 12px;
-    font-size:14px;
-    border-radius:6px;
-    border:1px solid rgba(255,255,255,0.4);
-    background: rgba(255,255,255,0.9);
-    outline:none;
-    color: #333;
+/* Main Container */
+.container {
+    max-width: 960px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-fieldset{
-    margin-top: 20px;
-    border: 2px solid var(--primary);
+/* Section Filter Segmented Control */
+.section-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.filter-btn {
+    padding: 10px 12px;
+    border: none;
     border-radius: 10px;
-    padding: 20px;
-    position: relative;
-    background: #fff;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
 
-legend{
-    font-size: 16px;
-    font-weight: 700;
+.filter-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.25);
+}
+
+.section-hidden {
+    display: none !important;
+}
+
+/* Section Cards */
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+legend {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
     color: var(--primary);
-    padding: 0 10px;
-    background: #fff;
-    margin-left: 12px;
-    letter-spacing: 0.3px;
+    background: var(--primary-bg);
+    border: 1px solid #bfdbfe;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-left: 0;
 }
 
 .sub-fieldset {
-    border: 2px dashed #90caf9;
-    margin-top: 15px;
-    padding: 15px;
-    border-radius: 8px;
-    background: #fafbfc;
+    border: 1px dashed var(--border-strong);
+    background: var(--surface-subtle);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    box-shadow: none;
 }
 
 .sub-fieldset legend {
-    font-size: 14px;
-    color: var(--primary-dark);
-    background: #fafbfc;
+    font-size: 12px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+/* Form Controls */
+.controls-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+    margin-top: 8px;
 }
 
 .radio-group-container {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 12px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .radio-label {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-right: 4px;
 }
 
 .radio-option {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     cursor: pointer;
-    font-size: 14px;
     user-select: none;
 }
 
-input[type=radio]{
-    transform: scale(1.1);
-    accent-color: var(--primary);
-    cursor: pointer;
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
-label[for^="serial"], label[for^="lvSerial"], label[for^="stsSerial"], label[for^="heatSerial"], label[for^="stslvSerial"], label[for^="stsFinishingSerial"], label[for^="coreFinishingSerial"] {
-    font-size: 14px;
+.radio-pill {
+    padding: 6px 14px;
+    font-size: 13px;
     font-weight: 600;
-    color: #4b6584;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: all 0.15s ease;
 }
 
-input[type=text]{
+.radio-option:hover .radio-pill {
+    border-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.radio-option input[type="radio"]:checked + .radio-pill {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label,
+label[for^="serial"],
+label[for^="lvSerial"],
+label[for^="stsSerial"],
+label[for^="heatSerial"],
+label[for^="stslvSerial"],
+label[for^="stsFinishingSerial"],
+label[for^="coreFinishingSerial"],
+label[for^="remark"],
+label[for^="lvRemark"],
+label[for^="stsRemark"],
+label[for^="heatRemark"],
+label[for^="stslvRemark"],
+label[for^="stsFinishingRemark"],
+label[for^="coreFinishingRemark"] {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+input[type="text"] {
     width: 100%;
     padding: 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    margin-top: 6px;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
-input[type=text]:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.15);
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-    table-layout:fixed;
-    margin-top: 15px;
-    font-size: 14px;
+input[type="text"]:focus,
+textarea:focus {
     background: #fff;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
-th{
-    background: var(--primary);
-    color:white;
-    padding: 10px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
+textarea {
+    width: 100%;
+    min-height: 76px;
+    margin-top: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
-td{
-    border: 1px solid var(--border-color);
-    padding: 8px;
-    text-align:center;
-    vertical-align:middle;
+/* Tables */
+.table-wrap {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
-th:first-child, td:first-child{
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+    background: var(--surface);
+}
+
+th {
+    background: var(--surface-subtle);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px 6px;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--text-muted);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+th:first-child,
+td:first-child {
     width: 44%;
     text-align: left;
-    padding-left: 12px;
-    font-weight: 500;
+    padding-left: 14px;
+    font-weight: 600;
+    color: var(--text);
 }
 
+/* Color-Coded Status Buttons */
 .status-btn {
     font-size: 14px;
-    font-weight: bold;
-    background: #f8f9fa;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 6px 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
     cursor: pointer;
-    width: auto;
-    display: inline-block;
-    margin: 0;
-    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    filter: grayscale(0.4);
+    opacity: 0.75;
 }
 
 .status-btn:hover {
-    background: #e9ecef;
+    background: #e2e8f0;
+    filter: grayscale(0);
+    opacity: 1;
 }
 
 .status-btn.active {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary);
-    box-shadow: 0 2px 5px rgba(0,90,156,0.2);
+    filter: grayscale(0);
+    opacity: 1;
+    font-weight: 700;
+    transform: scale(1.04);
 }
 
-textarea{
-    width:100%;
-    height: 85px;
-    margin-top: 8px;
-    padding: 12px;
-    font-size: 14px;
-    line-height: 1.5;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    outline: none;
-    resize: vertical;
-    background: #fff;
-    transition: border-color 0.2s, box-shadow 0.2s;
+.status-btn.active.done {
+    background: var(--success-bg);
+    border-color: var(--success);
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.2);
 }
 
-textarea:focus {
+.status-btn.active.not-done {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
+}
+
+.status-btn.active.running {
+    background: var(--warning-bg);
+    border-color: var(--warning);
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.2);
+}
+
+/* Add Button */
+.add-btn {
+    background: var(--surface-subtle);
+    color: var(--primary);
+    border: 1px dashed var(--primary-light);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 14px;
+    width: 100%;
+    transition: all 0.15s ease;
+}
+
+.add-btn:hover {
+    background: var(--primary-bg);
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.15);
+}
+
+/* Preview Card */
+#previewBox {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: var(--radius);
+    padding: 20px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    min-height: 80px;
+    box-shadow: var(--shadow-md);
+}
+
+#previewBox:empty::before {
+    content: "Tap 'Preview' below to generate your formatted status report...";
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Sticky Bottom Action Bar */
+.action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.action-bar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 10px;
 }
 
 .action-btn {
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    display: block;
-    font-size: 16px;
-    font-weight: bold;
-    background: var(--primary);
-    color: white;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s ease, box-shadow 0.2s;
-    box-shadow: 0 4px 10px rgba(0,90,156,0.2);
-}
-
-.action-btn:hover {
-    background: var(--primary-dark);
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
 .action-btn:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
+}
+
+.btn-secondary {
+    background: var(--surface-subtle);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.25);
+}
+
+.btn-primary:hover {
+    background: #1e3a8a;
 }
 
 .whatsapp-btn {
     background: var(--whatsapp);
-    box-shadow: 0 4px 10px rgba(37,211,102,0.25);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
 }
 
 .whatsapp-btn:hover {
-    background: #1ebd59;
+    background: var(--whatsapp-hover);
 }
 
-.add-btn {
-    background: var(--success);
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
-    display: inline-block;
-    transition: background 0.2s, box-shadow 0.2s;
-    box-shadow: 0 2px 6px rgba(40,167,69,0.2);
-}
-
-.add-btn:hover {
-    background: #218838;
-}
-
-#previewBox {
-    margin-top: 25px;
-    padding: 16px;
-    background: #f8f9fa;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 13px;
-    white-space: pre-wrap;
-    color: #2d3436;
-}
-
-/* Smooth Loading Overlay */
+/* Loading Overlay */
 #loadingOverlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(2px);
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -330,7 +560,7 @@ textarea:focus {
     z-index: 9999;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 #loadingOverlay.active {
@@ -339,577 +569,586 @@ textarea:focus {
 }
 
 .spinner {
-    width: 50px;
-    height: 50px;
-    border: 5px solid rgba(255,255,255,0.2);
-    border-top: 5px solid var(--whatsapp);
+    width: 46px;
+    height: 46px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid #22c55e;
     border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    animation: spin 0.75s linear infinite;
 }
 
 .loading-text {
-    color: white;
-    margin-top: 15px;
+    color: #fff;
+    margin-top: 14px;
     font-weight: 600;
-    font-size: 15px;
-    letter-spacing: 0.5px;
+    font-size: 14px;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    to { transform: rotate(360deg); }
 }
 
-@media(max-width:600px){
-    body{ padding: 8px; }
-    .container{ padding: 12px; }
-    .header{ flex-direction:column; text-align:center; padding: 15px; }
-    .header-left{ text-align:center; }
-    .header-right{ width:100%; justify-content:center; }
-    .header h1{ font-size:20px; }
-    table{ font-size:12px; }
-    td,th{ padding:6px 4px; }
-    fieldset{ padding: 12px; }
-    .status-btn { font-size: 12px; padding: 5px 8px; }
+@media (max-width: 640px) {
+    .controls-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .top-bar-inner {
+        padding: 12px 14px;
+    }
+    .brand h1 {
+        font-size: 15px;
+    }
+    .section-switcher {
+        grid-template-columns: 1fr;
+    }
+    fieldset {
+        padding: 14px;
+    }
+    table {
+        table-layout: auto;
+        min-width: 100%;
+    }
+    th, td {
+        padding: 7px 6px;
+        font-size: 12px;
+    }
+    th:first-child,
+    td:first-child {
+        width: auto;
+        padding-left: 10px;
+        word-break: break-word;
+    }
+    th:not(:first-child),
+    td:not(:first-child) {
+        white-space: nowrap;
+        width: 1%;
+    }
+    .status-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+        min-width: 34px;
+    }
+    .action-btn {
+        font-size: 12px;
+        padding: 11px 8px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Smooth Loading Overlay -->
 <div id="loadingOverlay">
     <div class="spinner"></div>
     <div class="loading-text">Opening WhatsApp...</div>
 </div>
 
-<div class="container">
+<header class="top-bar">
+    <div class="top-bar-inner">
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <h1>DAILY TRINERGY STATUS</h1>
+        </div>
+        <div class="header-controls">
+            <div class="date-picker-wrap">
+                <label for="date">Date</label>
+                <input type="date" id="date">
+            </div>
+        </div>
+    </div>
+</header>
 
-<div class="header">
-    <div class="header-left"><h1>DAILY TRINERGY STATUS</h1></div>
-    <div class="header-right"><label for="date">Date :</label> <input type="date" id="date"></div>
+<main class="container">
+
+<!-- Separate View Selector: Core Test Bay vs STS Test Bay -->
+<nav class="section-switcher" aria-label="Test Bay Filter">
+    <button type="button" id="filterCore" class="filter-btn active" onclick="setSectionFilter('core')">Core Test Bay</button>
+    <button type="button" id="filterSts" class="filter-btn" onclick="setSectionFilter('sts')">STS Test Bay</button>
+</nav>
+
+<!-- ================= CORE TEST BAY 21 ================= -->
+<fieldset data-section="core">
+<legend>CORE TEST BAY 21</legend>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Type</span>
+        <label class="radio-option"><input type="radio" name="ups21" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(21))"><span class="radio-pill">2X</span></label>
+        <label class="radio-option"><input type="radio" name="ups21" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(21))"><span class="radio-pill">3X</span></label>
+    </div>
+    <div class="input-group">
+        <label for="serial21">Unit Serial Number</label>
+        <input type="text" id="serial21" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<!-- ================= TEST BAY 21 ================= -->
-<fieldset>
-<legend>TEST BAY 21</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Type:</span>
-    <label class="radio-option">
-        <input type="radio" name="ups21" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(21))"> 2X
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="ups21" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(21))"> 3X
-    </label>
-</div>
-
-<label for="serial21">Unit Serial Number:</label>
-<input type="text" id="serial21">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>H.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_hv', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Full Load</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_full', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_full', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Short Ckt.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_short', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_short', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_burn', 'RUNNING')">🏃</button></td></tr>
-<tr id="b21_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_booster_c1', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b21_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_booster_c2', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b21_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_booster_c3', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>DC Component</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_dc', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b21_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>H.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_hv', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Full Load</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_full', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_full', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Short Ckt.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_short', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_short', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'b21_burn', 'RUNNING')">🏃</button></td></tr>
+<tr id="b21_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_booster_c1', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b21_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_booster_c2', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b21_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_booster_c3', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>DC Component</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_dc', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b21_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b21_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="remark21">Remarks:</label>
-<textarea id="remark21"></textarea>
+</div>
+<label for="remark21">Remarks</label>
+<textarea id="remark21" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= TEST BAY 22 ================= -->
-<fieldset>
-<legend>TEST BAY 22</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Type:</span>
-    <label class="radio-option">
-        <input type="radio" name="ups22" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(22))"> 2X
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="ups22" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(22))"> 3X
-    </label>
+<!-- ================= CORE TEST BAY 22 ================= -->
+<fieldset data-section="core">
+<legend>CORE TEST BAY 22</legend>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Type</span>
+        <label class="radio-option"><input type="radio" name="ups22" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(22))"><span class="radio-pill">2X</span></label>
+        <label class="radio-option"><input type="radio" name="ups22" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(22))"><span class="radio-pill">3X</span></label>
+    </div>
+    <div class="input-group">
+        <label for="serial22">Unit Serial Number</label>
+        <input type="text" id="serial22" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="serial22">Unit Serial Number:</label>
-<input type="text" id="serial22">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>H.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_hv', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Full Load</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_full', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_full', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Short Ckt.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_short', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_short', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_burn', 'RUNNING')">🏃</button></td></tr>
-<tr id="b22_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_booster_c1', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b22_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_booster_c2', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b22_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_booster_c3', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>DC Component</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_dc', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b22_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>H.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_hv', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Full Load</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_full', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_full', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Short Ckt.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_short', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_short', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'b22_burn', 'RUNNING')">🏃</button></td></tr>
+<tr id="b22_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_booster_c1', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b22_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_booster_c2', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b22_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_booster_c3', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>DC Component</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_dc', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b22_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b22_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="remark22">Remarks:</label>
-<textarea id="remark22"></textarea>
+</div>
+<label for="remark22">Remarks</label>
+<textarea id="remark22" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= TEST BAY 23 ================= -->
-<fieldset>
-<legend>TEST BAY 23</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Type:</span>
-    <label class="radio-option">
-        <input type="radio" name="ups23" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(23))"> 2X
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="ups23" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(23))"> 3X
-    </label>
+<!-- ================= CORE TEST BAY 23 ================= -->
+<fieldset data-section="core">
+<legend>CORE TEST BAY 23</legend>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Type</span>
+        <label class="radio-option"><input type="radio" name="ups23" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(23))"><span class="radio-pill">2X</span></label>
+        <label class="radio-option"><input type="radio" name="ups23" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(23))"><span class="radio-pill">3X</span></label>
+    </div>
+    <div class="input-group">
+        <label for="serial23">Unit Serial Number</label>
+        <input type="text" id="serial23" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="serial23">Unit Serial Number:</label>
-<input type="text" id="serial23">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>H.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_hv', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Full Load</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_full', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_full', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Short Ckt.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_short', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_short', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_burn', 'RUNNING')">🏃</button></td></tr>
-<tr id="b23_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_booster_c1', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b23_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_booster_c2', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b23_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_booster_c3', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>DC Component</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_dc', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b23_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>H.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_hv', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Full Load</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_full', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_full', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Short Ckt.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_short', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_short', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'b23_burn', 'RUNNING')">🏃</button></td></tr>
+<tr id="b23_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_booster_c1', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b23_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_booster_c2', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b23_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_booster_c3', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>DC Component</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_dc', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b23_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b23_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="remark23">Remarks:</label>
-<textarea id="remark23"></textarea>
+</div>
+<label for="remark23">Remarks</label>
+<textarea id="remark23" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= TEST BAY 26 ================= -->
-<fieldset>
-<legend>TEST BAY 26</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Type:</span>
-    <label class="radio-option">
-        <input type="radio" name="ups26" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(26))"> 2X
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="ups26" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(26))"> 3X
-    </label>
+<!-- ================= CORE TEST BAY 26 ================= -->
+<fieldset data-section="core">
+<legend>CORE TEST BAY 26</legend>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Type</span>
+        <label class="radio-option"><input type="radio" name="ups26" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(26))"><span class="radio-pill">2X</span></label>
+        <label class="radio-option"><input type="radio" name="ups26" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(26))"><span class="radio-pill">3X</span></label>
+    </div>
+    <div class="input-group">
+        <label for="serial26">Unit Serial Number</label>
+        <input type="text" id="serial26" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="serial26">Unit Serial Number:</label>
-<input type="text" id="serial26">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>H.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_hv', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Full Load</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_full', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_full', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Short Ckt.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_short', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_short', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_burn', 'RUNNING')">🏃</button></td></tr>
-<tr id="b26_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_booster_c1', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b26_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_booster_c2', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b26_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_booster_c3', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>DC Component</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_dc', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b26_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>H.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_hv', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Full Load</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_full', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_full', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Short Ckt.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_short', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_short', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'b26_burn', 'RUNNING')">🏃</button></td></tr>
+<tr id="b26_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_booster_c1', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b26_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_booster_c2', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b26_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_booster_c3', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>DC Component</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_dc', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b26_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b26_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="remark26">Remarks:</label>
-<textarea id="remark26"></textarea>
+</div>
+<label for="remark26">Remarks</label>
+<textarea id="remark26" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= TEST BAY 27 ================= -->
-<fieldset>
-<legend>TEST BAY 27</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Type:</span>
-    <label class="radio-option">
-        <input type="radio" name="ups27" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(27))"> 2X
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="ups27" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(27))"> 3X
-    </label>
+<!-- ================= CORE TEST BAY 27 ================= -->
+<fieldset data-section="core">
+<legend>CORE TEST BAY 27</legend>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Type</span>
+        <label class="radio-option"><input type="radio" name="ups27" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(27))"><span class="radio-pill">2X</span></label>
+        <label class="radio-option"><input type="radio" name="ups27" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(27))"><span class="radio-pill">3X</span></label>
+    </div>
+    <div class="input-group">
+        <label for="serial27">Unit Serial Number</label>
+        <input type="text" id="serial27" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="serial27">Unit Serial Number:</label>
-<input type="text" id="serial27">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>H.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_hv', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Full Load</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_full', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_full', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Short Ckt.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_short', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_short', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_burn', 'RUNNING')">🏃</button></td></tr>
-<tr id="b27_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_booster_c1', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b27_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_booster_c2', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b27_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_booster_c3', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>DC Component</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_dc', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b27_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>H.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_hv', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Full Load</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_full', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_full', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Short Ckt.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_short', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_short', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'b27_burn', 'RUNNING')">🏃</button></td></tr>
+<tr id="b27_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_booster_c1', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b27_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_booster_c2', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b27_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_booster_c3', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>DC Component</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_dc', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b27_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b27_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="remark27">Remarks:</label>
-<textarea id="remark27"></textarea>
+</div>
+<label for="remark27">Remarks</label>
+<textarea id="remark27" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= TEST BAY 28 ================= -->
-<fieldset>
-<legend>TEST BAY 28</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Type:</span>
-    <label class="radio-option">
-        <input type="radio" name="ups28" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(28))"> 2X
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="ups28" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(28))"> 3X
-    </label>
+<!-- ================= CORE TEST BAY 28 ================= -->
+<fieldset data-section="core">
+<legend>CORE TEST BAY 28</legend>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Type</span>
+        <label class="radio-option"><input type="radio" name="ups28" value="2X" onclick="handleRadioToggle(this, () => updateBoosterRows(28))"><span class="radio-pill">2X</span></label>
+        <label class="radio-option"><input type="radio" name="ups28" value="3X" onclick="handleRadioToggle(this, () => updateBoosterRows(28))"><span class="radio-pill">3X</span></label>
+    </div>
+    <div class="input-group">
+        <label for="serial28">Unit Serial Number</label>
+        <input type="text" id="serial28" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="serial28">Unit Serial Number:</label>
-<input type="text" id="serial28">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>H.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_hv', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Full Load</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_full', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_full', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Short Ckt.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_short', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_short', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_burn', 'RUNNING')">🏃</button></td></tr>
-<tr id="b28_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_booster_c1', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b28_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_booster_c2', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr id="b28_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_booster_c3', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>DC Component</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_dc', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'b28_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>H.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_hv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_hv', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Full Load</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_full', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_full', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Short Ckt.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_short', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_short', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'b28_burn', 'RUNNING')">🏃</button></td></tr>
+<tr id="b28_booster_c1_row" style="display:none;"><td>Booster Core 1</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_booster_c1', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_booster_c1', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b28_booster_c2_row" style="display:none;"><td>Booster Core 2</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_booster_c2', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_booster_c2', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr id="b28_booster_c3_row" style="display:none;"><td>Booster Core 3</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_booster_c3', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_booster_c3', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>DC Component</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_dc', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_dc', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'b28_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'b28_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="remark28">Remarks:</label>
-<textarea id="remark28"></textarea>
+</div>
+<label for="remark28">Remarks</label>
+<textarea id="remark28" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= INDIVIDUAL: LV STATUS FOR CORE ================= -->
-<fieldset>
+<!-- ================= LV STATUS FOR CORE ================= -->
+<fieldset data-section="core">
 <legend>LV STATUS FOR CORE</legend>
 <div id="lvContainer">
     <fieldset class="sub-fieldset">
         <legend>LV STATUS FOR CORE #1</legend>
-
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Type:</span>
-            <label class="radio-option">
-                <input type="radio" name="lv_ups_1" value="2X" onclick="handleRadioToggle(this, () => updateLvRemarks(1))"> 2X
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="lv_ups_1" value="3X" onclick="handleRadioToggle(this, () => updateLvRemarks(1))"> 3X
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Type</span>
+                <label class="radio-option"><input type="radio" name="lv_ups_1" value="2X" onclick="handleRadioToggle(this, () => updateLvRemarks(1))"><span class="radio-pill">2X</span></label>
+                <label class="radio-option"><input type="radio" name="lv_ups_1" value="3X" onclick="handleRadioToggle(this, () => updateLvRemarks(1))"><span class="radio-pill">3X</span></label>
+            </div>
+            <div class="input-group">
+                <label for="lvSerial_1">Unit Serial Number</label>
+                <input type="text" id="lvSerial_1" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="lvSerial_1">Unit Serial Number:</label>
-        <input type="text" id="lvSerial_1" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th></tr>
-            <tr><td>Firmware</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_firmware', 'Not Done')">❌</button></td></tr>
-            <tr><td>L.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_lv', 'Not Done')">❌</button></td></tr>
-            <tr><td>Hipot</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_hipot', 'Not Done')">❌</button></td></tr>
-            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv1_offset', 'Not Done')">❌</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th><th>Not Done</th></tr>
+            <tr><td>Firmware</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv1_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv1_firmware', 'Not Done')">❌</button></td></tr>
+            <tr><td>L.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv1_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv1_lv', 'Not Done')">❌</button></td></tr>
+            <tr><td>Hipot</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv1_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv1_hipot', 'Not Done')">❌</button></td></tr>
+            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv1_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv1_offset', 'Not Done')">❌</button></td></tr>
         </table>
-
-        <br>
-        <label for="lvRemark_1">Remarks:</label>
-        <textarea id="lvRemark_1"></textarea>
+        </div>
+        <label for="lvRemark_1">Remarks</label>
+        <textarea id="lvRemark_1" placeholder="Optional notes..."></textarea>
     </fieldset>
 </div>
-
-<button type="button" class="add-btn" onclick="addLvStatus()">+ ADD NEW LV STATUS FOR CORE</button>
+<button type="button" class="add-btn" onclick="addLvStatus()">+ Add New LV Status for Core</button>
 </fieldset>
 
 <!-- ================= FINISHING STATUS FOR CORE ================= -->
-<fieldset>
+<fieldset data-section="core">
 <legend>FINISHING STATUS FOR CORE</legend>
 <div id="coreFinishingContainer">
     <fieldset class="sub-fieldset">
         <legend>FINISHING STATUS FOR CORE #1</legend>
-
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Type:</span>
-            <label class="radio-option">
-                <input type="radio" name="coreFinishing_ups_1" value="2X" onclick="handleRadioToggle(this)"> 2X
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="coreFinishing_ups_1" value="3X" onclick="handleRadioToggle(this)"> 3X
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Type</span>
+                <label class="radio-option"><input type="radio" name="coreFinishing_ups_1" value="2X" onclick="handleRadioToggle(this)"><span class="radio-pill">2X</span></label>
+                <label class="radio-option"><input type="radio" name="coreFinishing_ups_1" value="3X" onclick="handleRadioToggle(this)"><span class="radio-pill">3X</span></label>
+            </div>
+            <div class="input-group">
+                <label for="coreFinishingSerial_1">Unit Serial Number</label>
+                <input type="text" id="coreFinishingSerial_1" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="coreFinishingSerial_1">Unit Serial Number:</label>
-        <input type="text" id="coreFinishingSerial_1" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th></tr>
-            <tr><td>Finishing</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'coreFinishing1_status', 'Done')">✅</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th></tr>
+            <tr><td>Finishing</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'coreFinishing1_status', 'Done')">✅</button></td></tr>
         </table>
-
-        <br>
-        <label for="coreFinishingRemark_1">Remarks:</label>
-        <textarea id="coreFinishingRemark_1"></textarea>
+        </div>
+        <label for="coreFinishingRemark_1">Remarks</label>
+        <textarea id="coreFinishingRemark_1" placeholder="Optional notes..."></textarea>
     </fieldset>
 </div>
-
-<button type="button" class="add-btn" onclick="addCoreFinishingStatus()">+ ADD NEW FINISHING STATUS FOR CORE</button>
+<button type="button" class="add-btn" onclick="addCoreFinishingStatus()">+ Add New Finishing Status for Core</button>
 </fieldset>
 
 <!-- ================= STS TEST BAY 1 ================= -->
-<fieldset>
+<fieldset data-section="sts" class="section-hidden">
 <legend>STS TEST BAY 1</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Rating:</span>
-    <label class="radio-option">
-        <input type="radio" name="sts_rating1" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="sts_rating1" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-    </label>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Rating</span>
+        <label class="radio-option"><input type="radio" name="sts_rating1" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+        <label class="radio-option"><input type="radio" name="sts_rating1" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+    </div>
+    <div class="input-group">
+        <label for="stsSerial1">Unit Serial Number</label>
+        <input type="text" id="stsSerial1" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="stsSerial1">Unit Serial Number:</label>
-<input type="text" id="stsSerial1">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Current Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_current', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_current', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_burn', 'RUNNING')">🏃</button></td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts1_save', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Current Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_current', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_current', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>SNMP</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_snmp', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_snmp', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>EPO</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_epo', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_epo', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Backfeed</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_backfeed', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_backfeed', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Dry Contact</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts1_dry_contact', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts1_dry_contact', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="stsRemark1">Remarks:</label>
-<textarea id="stsRemark1"></textarea>
+</div>
+<label for="stsRemark1">Remarks</label>
+<textarea id="stsRemark1" placeholder="Optional notes..."></textarea>
 </fieldset>
 
 <!-- ================= STS HEATRUN TEST BAY 1 ================= -->
-<fieldset>
+<fieldset data-section="sts" class="section-hidden">
 <legend>STS HEATRUN TEST BAY 1</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Rating:</span>
-    <label class="radio-option">
-        <input type="radio" name="heat_rating1" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="heat_rating1" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-    </label>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Rating</span>
+        <label class="radio-option"><input type="radio" name="heat_rating1" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+        <label class="radio-option"><input type="radio" name="heat_rating1" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+    </div>
+    <div class="input-group">
+        <label for="heatSerial1">Unit Serial Number</label>
+        <input type="text" id="heatSerial1" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="heatSerial1">Unit Serial Number:</label>
-<input type="text" id="heatSerial1">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_burn', 'RUNNING')">🏃</button></td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat1_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'heat1_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'heat1_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'heat1_burn', 'RUNNING')">🏃</button></td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'heat1_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'heat1_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'heat1_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'heat1_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="heatRemark1">Remarks:</label>
-<textarea id="heatRemark1"></textarea>
+</div>
+<label for="heatRemark1">Remarks</label>
+<textarea id="heatRemark1" placeholder="Optional notes..."></textarea>
 </fieldset>
 
 <!-- ================= STS TEST BAY 2 ================= -->
-<fieldset>
+<fieldset data-section="sts" class="section-hidden">
 <legend>STS TEST BAY 2</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Rating:</span>
-    <label class="radio-option">
-        <input type="radio" name="sts2_rating" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="sts2_rating" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-    </label>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Rating</span>
+        <label class="radio-option"><input type="radio" name="sts2_rating" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+        <label class="radio-option"><input type="radio" name="sts2_rating" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+    </div>
+    <div class="input-group">
+        <label for="stsSerial2">Unit Serial Number</label>
+        <input type="text" id="stsSerial2" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="stsSerial2">Unit Serial Number:</label>
-<input type="text" id="stsSerial2">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_voltage', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Current Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_current', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_current', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Performance</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_perf', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_burn', 'RUNNING')">🏃</button></td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'sts2_save', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>Voltage Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_voltage', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_voltage', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Current Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_current', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_current', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Performance</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_perf', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_perf', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>SNMP</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_snmp', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_snmp', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>EPO</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_epo', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_epo', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Backfeed</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_backfeed', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_backfeed', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>Dry Contact</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'sts2_dry_contact', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'sts2_dry_contact', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="stsRemark2">Remarks:</label>
-<textarea id="stsRemark2"></textarea>
+</div>
+<label for="stsRemark2">Remarks</label>
+<textarea id="stsRemark2" placeholder="Optional notes..."></textarea>
 </fieldset>
 
 <!-- ================= STS HEATRUN TEST BAY 2 ================= -->
-<fieldset>
+<fieldset data-section="sts" class="section-hidden">
 <legend>STS HEATRUN TEST BAY 2</legend>
-
-<div class="radio-group-container">
-    <span class="radio-label">UPS Rating:</span>
-    <label class="radio-option">
-        <input type="radio" name="heat2_rating" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-    </label>
-    <label class="radio-option">
-        <input type="radio" name="heat2_rating" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-    </label>
+<div class="controls-grid">
+    <div class="radio-group-container">
+        <span class="radio-label">UPS Rating</span>
+        <label class="radio-option"><input type="radio" name="heat2_rating" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+        <label class="radio-option"><input type="radio" name="heat2_rating" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+    </div>
+    <div class="input-group">
+        <label for="heatSerial2">Unit Serial Number</label>
+        <input type="text" id="heatSerial2" placeholder="Enter serial number...">
+    </div>
 </div>
-
-<label for="heatSerial2">Unit Serial Number:</label>
-<input type="text" id="heatSerial2">
-<br><br>
-
+<div class="table-wrap">
 <table>
-<tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th><th>RUNNING</th></tr>
-<tr><td>Burn In</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_burn', 'RUNNING')">🏃</button></td></tr>
-<tr><td>Data Save</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_save', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_save', 'Not Done')">❌</button></td><td>-</td></tr>
-<tr><td>480V/60Hz</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_480', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'heat2_480', 'Not Done')">❌</button></td><td>-</td></tr>
+<tr><th>Test Name</th><th>Done</th><th>Not Done</th><th>Running</th></tr>
+<tr><td>Burn In</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'heat2_burn', 'COMPLETED')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'heat2_burn', 'Not Done')">❌</button></td><td><button type="button" class="status-btn running" onclick="setStatus(this, 'heat2_burn', 'RUNNING')">🏃</button></td></tr>
+<tr><td>Data Save</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'heat2_save', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'heat2_save', 'Not Done')">❌</button></td><td>—</td></tr>
+<tr><td>480V/60Hz</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'heat2_480', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'heat2_480', 'Not Done')">❌</button></td><td>—</td></tr>
 </table>
-
-<br>
-<label for="heatRemark2">Remarks:</label>
-<textarea id="heatRemark2"></textarea>
+</div>
+<label for="heatRemark2">Remarks</label>
+<textarea id="heatRemark2" placeholder="Optional notes..."></textarea>
 </fieldset>
 
-<!-- ================= INDIVIDUAL: LV STATUS FOR STS ================= -->
-<fieldset>
+<!-- ================= LV STATUS FOR STS ================= -->
+<fieldset data-section="sts" class="section-hidden">
 <legend>LV STATUS FOR STS</legend>
 <div id="stslvContainer">
     <fieldset class="sub-fieldset">
         <legend>LV STATUS FOR STS #1</legend>
-
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Rating:</span>
-            <label class="radio-option">
-                <input type="radio" name="stslv_rating_1" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="stslv_rating_1" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Rating</span>
+                <label class="radio-option"><input type="radio" name="stslv_rating_1" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+                <label class="radio-option"><input type="radio" name="stslv_rating_1" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+            </div>
+            <div class="input-group">
+                <label for="stslvSerial_1">Unit Serial Number</label>
+                <input type="text" id="stslvSerial_1" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="stslvSerial_1">Unit Serial Number:</label>
-        <input type="text" id="stslvSerial_1" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th></tr>
-            <tr><td>Firmware</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_firmware', 'Not Done')">❌</button></td></tr>
-            <tr><td>L.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_lv', 'Not Done')">❌</button></td></tr>
-            <tr><td>Hipot</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_hipot', 'Not Done')">❌</button></td></tr>
-            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv1_offset', 'Not Done')">❌</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th><th>Not Done</th></tr>
+            <tr><td>Firmware</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv1_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv1_firmware', 'Not Done')">❌</button></td></tr>
+            <tr><td>L.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv1_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv1_lv', 'Not Done')">❌</button></td></tr>
+            <tr><td>Hipot</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv1_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv1_hipot', 'Not Done')">❌</button></td></tr>
+            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv1_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv1_offset', 'Not Done')">❌</button></td></tr>
         </table>
-
-        <br>
-        <label for="stslvRemark_1">Remarks:</label>
-        <textarea id="stslvRemark_1"></textarea>
+        </div>
+        <label for="stslvRemark_1">Remarks</label>
+        <textarea id="stslvRemark_1" placeholder="Optional notes..."></textarea>
     </fieldset>
 </div>
-
-<button type="button" class="add-btn" onclick="addStsLvStatus()">+ ADD NEW LV STATUS FOR STS</button>
+<button type="button" class="add-btn" onclick="addStsLvStatus()">+ Add New LV Status for STS</button>
 </fieldset>
 
 <!-- ================= FINISHING STATUS FOR STS ================= -->
-<fieldset>
+<fieldset data-section="sts" class="section-hidden">
 <legend>FINISHING STATUS FOR STS</legend>
 <div id="stsFinishingContainer">
     <fieldset class="sub-fieldset">
         <legend>FINISHING STATUS FOR STS #1</legend>
-
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Rating:</span>
-            <label class="radio-option">
-                <input type="radio" name="stsFinishing_rating_1" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="stsFinishing_rating_1" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Rating</span>
+                <label class="radio-option"><input type="radio" name="stsFinishing_rating_1" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+                <label class="radio-option"><input type="radio" name="stsFinishing_rating_1" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+            </div>
+            <div class="input-group">
+                <label for="stsFinishingSerial_1">Unit Serial Number</label>
+                <input type="text" id="stsFinishingSerial_1" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="stsFinishingSerial_1">Unit Serial Number:</label>
-        <input type="text" id="stsFinishingSerial_1" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th></tr>
-            <tr><td>Finishing</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stsFinishing1_status', 'Done')">✅</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th></tr>
+            <tr><td>Finishing</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stsFinishing1_status', 'Done')">✅</button></td></tr>
         </table>
-
-        <br>
-        <label for="stsFinishingRemark_1">Remarks:</label>
-        <textarea id="stsFinishingRemark_1"></textarea>
+        </div>
+        <label for="stsFinishingRemark_1">Remarks</label>
+        <textarea id="stsFinishingRemark_1" placeholder="Optional notes..."></textarea>
     </fieldset>
 </div>
-
-<button type="button" class="add-btn" onclick="addStsFinishingStatus()">+ ADD NEW FINISHING STATUS FOR STS</button>
+<button type="button" class="add-btn" onclick="addStsFinishingStatus()">+ Add New Finishing Status for STS</button>
 </fieldset>
 
-<br>
-
-<button type="button" class="action-btn" onclick="previewData()">PREVIEW</button>
-<button type="button" class="action-btn" onclick="copyClipboard()">COPY TO CLIPBOARD</button>
-<button type="button" class="action-btn whatsapp-btn" onclick="shareOnWhatsApp()">SHARE ON WHATSAPP</button>
-
+<!-- Preview Output -->
 <div id="previewBox"></div>
 
+</main>
+
+<!-- Sticky Bottom Action Bar -->
+<div class="action-bar">
+    <div class="action-bar-inner">
+        <button type="button" class="action-btn btn-secondary" onclick="previewData(); document.getElementById('previewBox').scrollIntoView({behavior:'smooth'});">Preview</button>
+        <button type="button" class="action-btn btn-primary" onclick="copyClipboard()">Copy Report</button>
+        <button type="button" class="action-btn whatsapp-btn" onclick="shareOnWhatsApp()">Share WhatsApp</button>
+    </div>
 </div>
 
 <script>
 const statusData = {};
+let activeSectionFilter = 'core';
 let lvCount = 1;
 let stsLvCount = 1;
 let coreFinishingCount = 1;
 let stsFinishingCount = 1;
+
+function setSectionFilter(mode) {
+    activeSectionFilter = mode;
+
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    if (mode === 'core') document.getElementById('filterCore').classList.add('active');
+    if (mode === 'sts') document.getElementById('filterSts').classList.add('active');
+
+    document.querySelectorAll('main.container > fieldset[data-section]').forEach(fieldset => {
+        const sec = fieldset.getAttribute('data-section');
+        fieldset.classList.toggle('section-hidden', sec !== mode);
+    });
+}
 
 function handleRadioToggle(radio, callback) {
     if (radio.wasChecked) {
@@ -924,16 +1163,13 @@ function handleRadioToggle(radio, callback) {
 }
 
 function setStatus(btn, key, value) {
-    const parentTd = btn.parentElement;
-    const parentTr = parentTd.parentElement;
-    
+    const parentTr = btn.parentElement.parentElement;
     if (statusData[key] === value) {
         delete statusData[key];
         btn.classList.remove("active");
     } else {
         statusData[key] = value;
-        const buttons = parentTr.querySelectorAll(".status-btn");
-        buttons.forEach(b => b.classList.remove("active"));
+        parentTr.querySelectorAll(".status-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
     }
 }
@@ -941,52 +1177,46 @@ function setStatus(btn, key, value) {
 function updateLvRemarks(index) {
     const type = getRadio('lv_ups_' + index);
     const remarkBox = document.getElementById('lvRemark_' + index);
-
     if (type === '2X') {
-        if(remarkBox) remarkBox.value = "Core 1: \nCore 2: ";
+        if (remarkBox) remarkBox.value = "Core 1: \nCore 2: ";
     } else if (type === '3X') {
-        if(remarkBox) remarkBox.value = "Core 1: \nCore 2: \nCore 3: ";
+        if (remarkBox) remarkBox.value = "Core 1: \nCore 2: \nCore 3: ";
     } else {
-        if(remarkBox) remarkBox.value = "";
+        if (remarkBox) remarkBox.value = "";
     }
 }
 
 function addLvStatus() {
     lvCount++;
+    const currentCount = lvCount;
     const container = document.getElementById('lvContainer');
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'sub-fieldset';
-    fieldset.id = 'lv_fieldset_' + lvCount;
-    
-    const currentCount = lvCount;
-    
+    fieldset.id = 'lv_fieldset_' + currentCount;
     fieldset.innerHTML = `
         <legend>LV STATUS FOR CORE #${currentCount}</legend>
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Type:</span>
-            <label class="radio-option">
-                <input type="radio" name="lv_ups_${currentCount}" value="2X" onclick="handleRadioToggle(this, () => updateLvRemarks(${currentCount}))"> 2X
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="lv_ups_${currentCount}" value="3X" onclick="handleRadioToggle(this, () => updateLvRemarks(${currentCount}))"> 3X
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Type</span>
+                <label class="radio-option"><input type="radio" name="lv_ups_${currentCount}" value="2X" onclick="handleRadioToggle(this, () => updateLvRemarks(${currentCount}))"><span class="radio-pill">2X</span></label>
+                <label class="radio-option"><input type="radio" name="lv_ups_${currentCount}" value="3X" onclick="handleRadioToggle(this, () => updateLvRemarks(${currentCount}))"><span class="radio-pill">3X</span></label>
+            </div>
+            <div class="input-group">
+                <label for="lvSerial_${currentCount}">Unit Serial Number</label>
+                <input type="text" id="lvSerial_${currentCount}" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="lvSerial_${currentCount}">Unit Serial Number:</label>
-        <input type="text" id="lvSerial_${currentCount}" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th></tr>
-            <tr><td>Firmware</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_firmware', 'Not Done')">❌</button></td></tr>
-            <tr><td>L.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_lv', 'Not Done')">❌</button></td></tr>
-            <tr><td>Hipot</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_hipot', 'Not Done')">❌</button></td></tr>
-            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'lv${currentCount}_offset', 'Not Done')">❌</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th><th>Not Done</th></tr>
+            <tr><td>Firmware</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv${currentCount}_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv${currentCount}_firmware', 'Not Done')">❌</button></td></tr>
+            <tr><td>L.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv${currentCount}_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv${currentCount}_lv', 'Not Done')">❌</button></td></tr>
+            <tr><td>Hipot</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv${currentCount}_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv${currentCount}_hipot', 'Not Done')">❌</button></td></tr>
+            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'lv${currentCount}_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'lv${currentCount}_offset', 'Not Done')">❌</button></td></tr>
         </table>
-
-        <br>
-        <label for="lvRemark_${currentCount}">Remarks:</label>
-        <textarea id="lvRemark_${currentCount}"></textarea>
+        </div>
+        <label for="lvRemark_${currentCount}">Remarks</label>
+        <textarea id="lvRemark_${currentCount}" placeholder="Optional notes..."></textarea>
     `;
     container.appendChild(fieldset);
 }
@@ -997,34 +1227,30 @@ function addStsLvStatus() {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'sub-fieldset';
     fieldset.id = 'stslv_fieldset_' + stsLvCount;
-    
     fieldset.innerHTML = `
         <legend>LV STATUS FOR STS #${stsLvCount}</legend>
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Rating:</span>
-            <label class="radio-option">
-                <input type="radio" name="stslv_rating_${stsLvCount}" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="stslv_rating_${stsLvCount}" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Rating</span>
+                <label class="radio-option"><input type="radio" name="stslv_rating_${stsLvCount}" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+                <label class="radio-option"><input type="radio" name="stslv_rating_${stsLvCount}" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+            </div>
+            <div class="input-group">
+                <label for="stslvSerial_${stsLvCount}">Unit Serial Number</label>
+                <input type="text" id="stslvSerial_${stsLvCount}" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="stslvSerial_${stsLvCount}">Unit Serial Number:</label>
-        <input type="text" id="stslvSerial_${stsLvCount}" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th><th>NOT DONE</th></tr>
-            <tr><td>Firmware</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_firmware', 'Not Done')">❌</button></td></tr>
-            <tr><td>L.V.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_lv', 'Not Done')">❌</button></td></tr>
-            <tr><td>Hipot</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_hipot', 'Not Done')">❌</button></td></tr>
-            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stslv${stsLvCount}_offset', 'Not Done')">❌</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th><th>Not Done</th></tr>
+            <tr><td>Firmware</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv${stsLvCount}_firmware', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv${stsLvCount}_firmware', 'Not Done')">❌</button></td></tr>
+            <tr><td>L.V.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv${stsLvCount}_lv', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv${stsLvCount}_lv', 'Not Done')">❌</button></td></tr>
+            <tr><td>Hipot</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv${stsLvCount}_hipot', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv${stsLvCount}_hipot', 'Not Done')">❌</button></td></tr>
+            <tr><td>Offset Cal.</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stslv${stsLvCount}_offset', 'Done')">✅</button></td><td><button type="button" class="status-btn not-done" onclick="setStatus(this, 'stslv${stsLvCount}_offset', 'Not Done')">❌</button></td></tr>
         </table>
-
-        <br>
-        <label for="stslvRemark_${stsLvCount}">Remarks:</label>
-        <textarea id="stslvRemark_${stsLvCount}"></textarea>
+        </div>
+        <label for="stslvRemark_${stsLvCount}">Remarks</label>
+        <textarea id="stslvRemark_${stsLvCount}" placeholder="Optional notes..."></textarea>
     `;
     container.appendChild(fieldset);
 }
@@ -1035,31 +1261,27 @@ function addCoreFinishingStatus() {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'sub-fieldset';
     fieldset.id = 'coreFinishing_fieldset_' + coreFinishingCount;
-    
     fieldset.innerHTML = `
         <legend>FINISHING STATUS FOR CORE #${coreFinishingCount}</legend>
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Type:</span>
-            <label class="radio-option">
-                <input type="radio" name="coreFinishing_ups_${coreFinishingCount}" value="2X" onclick="handleRadioToggle(this)"> 2X
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="coreFinishing_ups_${coreFinishingCount}" value="3X" onclick="handleRadioToggle(this)"> 3X
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Type</span>
+                <label class="radio-option"><input type="radio" name="coreFinishing_ups_${coreFinishingCount}" value="2X" onclick="handleRadioToggle(this)"><span class="radio-pill">2X</span></label>
+                <label class="radio-option"><input type="radio" name="coreFinishing_ups_${coreFinishingCount}" value="3X" onclick="handleRadioToggle(this)"><span class="radio-pill">3X</span></label>
+            </div>
+            <div class="input-group">
+                <label for="coreFinishingSerial_${coreFinishingCount}">Unit Serial Number</label>
+                <input type="text" id="coreFinishingSerial_${coreFinishingCount}" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="coreFinishingSerial_${coreFinishingCount}">Unit Serial Number:</label>
-        <input type="text" id="coreFinishingSerial_${coreFinishingCount}" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th></tr>
-            <tr><td>Finishing</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'coreFinishing${coreFinishingCount}_status', 'Done')">✅</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th></tr>
+            <tr><td>Finishing</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'coreFinishing${coreFinishingCount}_status', 'Done')">✅</button></td></tr>
         </table>
-
-        <br>
-        <label for="coreFinishingRemark_${coreFinishingCount}">Remarks:</label>
-        <textarea id="coreFinishingRemark_${coreFinishingCount}"></textarea>
+        </div>
+        <label for="coreFinishingRemark_${coreFinishingCount}">Remarks</label>
+        <textarea id="coreFinishingRemark_${coreFinishingCount}" placeholder="Optional notes..."></textarea>
     `;
     container.appendChild(fieldset);
 }
@@ -1070,31 +1292,27 @@ function addStsFinishingStatus() {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'sub-fieldset';
     fieldset.id = 'stsFinishing_fieldset_' + stsFinishingCount;
-    
     fieldset.innerHTML = `
         <legend>FINISHING STATUS FOR STS #${stsFinishingCount}</legend>
-        <div class="radio-group-container">
-            <span class="radio-label">UPS Rating:</span>
-            <label class="radio-option">
-                <input type="radio" name="stsFinishing_rating_${stsFinishingCount}" value="2400A" onclick="handleRadioToggle(this)"> 2400A
-            </label>
-            <label class="radio-option">
-                <input type="radio" name="stsFinishing_rating_${stsFinishingCount}" value="3000A" onclick="handleRadioToggle(this)"> 3000A
-            </label>
+        <div class="controls-grid">
+            <div class="radio-group-container">
+                <span class="radio-label">UPS Rating</span>
+                <label class="radio-option"><input type="radio" name="stsFinishing_rating_${stsFinishingCount}" value="2400A" onclick="handleRadioToggle(this)"><span class="radio-pill">2400A</span></label>
+                <label class="radio-option"><input type="radio" name="stsFinishing_rating_${stsFinishingCount}" value="3000A" onclick="handleRadioToggle(this)"><span class="radio-pill">3000A</span></label>
+            </div>
+            <div class="input-group">
+                <label for="stsFinishingSerial_${stsFinishingCount}">Unit Serial Number</label>
+                <input type="text" id="stsFinishingSerial_${stsFinishingCount}" class="lv-serial" placeholder="Enter serial number...">
+            </div>
         </div>
-
-        <label for="stsFinishingSerial_${stsFinishingCount}">Unit Serial Number:</label>
-        <input type="text" id="stsFinishingSerial_${stsFinishingCount}" class="lv-serial">
-        <br><br>
-
+        <div class="table-wrap">
         <table>
-            <tr><th>TEST NAME</th><th>DONE</th></tr>
-            <tr><td>Finishing</td><td><button type="button" class="status-btn" onclick="setStatus(this, 'stsFinishing${stsFinishingCount}_status', 'Done')">✅</button></td></tr>
+            <tr><th>Test Name</th><th>Done</th></tr>
+            <tr><td>Finishing</td><td><button type="button" class="status-btn done" onclick="setStatus(this, 'stsFinishing${stsFinishingCount}_status', 'Done')">✅</button></td></tr>
         </table>
-
-        <br>
-        <label for="stsFinishingRemark_${stsFinishingCount}">Remarks:</label>
-        <textarea id="stsFinishingRemark_${stsFinishingCount}"></textarea>
+        </div>
+        <label for="stsFinishingRemark_${stsFinishingCount}">Remarks</label>
+        <textarea id="stsFinishingRemark_${stsFinishingCount}" placeholder="Optional notes..."></textarea>
     `;
     container.appendChild(fieldset);
 }
@@ -1107,29 +1325,29 @@ function updateBoosterRows(bay) {
     const remarkBox = document.getElementById('remark' + bay);
 
     if (type === '2X') {
-        if(row1) row1.style.display = 'table-row';
-        if(row2) row2.style.display = 'table-row';
-        if(row3) row3.style.display = 'none';
-        if(remarkBox) remarkBox.value = "Core 1: \nCore 2: ";
+        if (row1) row1.style.display = 'table-row';
+        if (row2) row2.style.display = 'table-row';
+        if (row3) row3.style.display = 'none';
+        if (remarkBox) remarkBox.value = "Core 1: \nCore 2: ";
     } else if (type === '3X') {
-        if(row1) row1.style.display = 'table-row';
-        if(row2) row2.style.display = 'table-row';
-        if(row3) row3.style.display = 'table-row';
-        if(remarkBox) remarkBox.value = "Core 1: \nCore 2: \nCore 3: ";
+        if (row1) row1.style.display = 'table-row';
+        if (row2) row2.style.display = 'table-row';
+        if (row3) row3.style.display = 'table-row';
+        if (remarkBox) remarkBox.value = "Core 1: \nCore 2: \nCore 3: ";
     } else {
-        if(row1) row1.style.display = 'none';
-        if(row2) row2.style.display = 'none';
-        if(row3) row3.style.display = 'none';
-        if(remarkBox) remarkBox.value = "";
+        if (row1) row1.style.display = 'none';
+        if (row2) row2.style.display = 'none';
+        if (row3) row3.style.display = 'none';
+        if (remarkBox) remarkBox.value = "";
     }
 }
 
-function getRadio(name){
-    let x = document.querySelector('input[name="'+name+'"]:checked');
+function getRadio(name) {
+    let x = document.querySelector('input[name="' + name + '"]:checked');
     return x ? x.value : "";
 }
 
-function getStatus(key){
+function getStatus(key) {
     const val = statusData[key];
     if (!val) return null;
     if (val === 'Done' || val === 'COMPLETED') return 'Done';
@@ -1138,41 +1356,29 @@ function getStatus(key){
 }
 
 function formatDate(dateString) {
-    if(!dateString) return "";
+    if (!dateString) return "";
     let parts = dateString.split("-");
-    if(parts.length === 3) {
-        return parts[2] + "-" + parts[1] + "-" + parts[0];
-    }
-    return dateString;
+    return parts.length === 3 ? parts[2] + "-" + parts[1] + "-" + parts[0] : dateString;
 }
 
 function formatRemark(remark) {
     if (!remark) return "";
-    let lines = remark.split('\n');
-    let validLines = lines.filter(function(line) {
-        let trimmed = line.trim();
-        if (/^Core\s*\d+\s*:\s*$/i.test(trimmed)) {
-            return false;
-        }
-        return trimmed !== "";
-    });
-    return validLines.join('\n').trim();
+    return remark.split('\n')
+        .filter(line => {
+            let trimmed = line.trim();
+            return !/^Core\s*\d+\s*:\s*$/i.test(trimmed) && trimmed !== "";
+        })
+        .join('\n').trim();
 }
 
-function addPreview(title, serial, specLabel, specValue, tests, remark, isLv = false){
-    if (!serial || serial.trim() === "" || !specValue || specValue.trim() === "") {
-        return "";
-    }
+function addPreview(title, serial, specLabel, specValue, tests, remark, isLv = false) {
+    if (!serial || serial.trim() === "" || !specValue || specValue.trim() === "") return "";
 
-    let output = "";
-    output += "📌 *" + title + "*\n\n";
+    let output = "📌 *" + title + "*\n\n";
     output += specLabel + ": " + specValue + "\n";
     output += "Serial No: " + serial.trim() + "\n\n";
 
-    let allTestsDone = tests.every(function(t){
-        return t[1] === "Done";
-    });
-
+    let allTestsDone = tests.every(t => t[1] === "Done");
     if (allTestsDone && !isLv) {
         output += "• Finishing ✅\n";
     } else {
@@ -1182,17 +1388,12 @@ function addPreview(title, serial, specLabel, specValue, tests, remark, isLv = f
         if (boosterTests.length > 0) {
             let allBoosterDone = boosterTests.every(t => t[1] === "Done");
             let allBoosterNotDone = boosterTests.every(t => (t[1] || "Not Done") === "Not Done");
-            
-            tests.forEach(function(t) {
+            tests.forEach(t => {
                 if (t[0].startsWith("Booster Core")) {
                     if (allBoosterDone) {
-                        if (!processedTests.some(pt => pt[0] === "Booster")) {
-                            processedTests.push(["Booster", "Done"]);
-                        }
+                        if (!processedTests.some(pt => pt[0] === "Booster")) processedTests.push(["Booster", "Done"]);
                     } else if (allBoosterNotDone) {
-                        if (!processedTests.some(pt => pt[0] === "Booster")) {
-                            processedTests.push(["Booster", "Not Done"]);
-                        }
+                        if (!processedTests.some(pt => pt[0] === "Booster")) processedTests.push(["Booster", "Not Done"]);
                     } else {
                         processedTests.push(t);
                     }
@@ -1204,43 +1405,23 @@ function addPreview(title, serial, specLabel, specValue, tests, remark, isLv = f
             processedTests = tests;
         }
 
-        processedTests.forEach(function(t){
-            let testName = t[0];
-            let status = t[1];
-
-            if (!status) {
-                status = "Not Done";
-            }
-
-            let icon = "❌";
-            if (status === "Done") {
-                icon = "✅";
-            } else if (status === "Running") {
-                icon = "🏃";
-            }
-
-            output += "• " + testName + ": " + status + " " + icon + "\n";
+        processedTests.forEach(t => {
+            let status = t[1] || "Not Done";
+            let icon = status === "Done" ? "✅" : status === "Running" ? "🏃" : "❌";
+            output += "• " + t[0] + ": " + status + " " + icon + "\n";
         });
     }
 
     let cleanRemark = formatRemark(remark);
-    if (cleanRemark !== "") {
-        output += "\n📝 *Remarks:*\n" + cleanRemark + "\n";
-    }
+    if (cleanRemark !== "") output += "\n📝 *Remarks:*\n" + cleanRemark + "\n";
 
     output += "\n--------------------------\n\n";
     return output;
 }
 
-function previewData(){
-    let rawDate = document.getElementById("date").value;
-    let formattedDate = formatDate(rawDate);
-
-    let output = "*DAILY TRINERGY STATUS*\n";
-    output += "*Date:* " + (formattedDate || "N/A") + "\n\n";
-
-    let bays = [21, 22, 23, 26, 27, 28];
-    bays.forEach(function(bay){
+function buildCoreReport() {
+    let output = "";
+    [21, 22, 23, 26, 27, 28].forEach(bay => {
         let upsType = getRadio("ups" + bay);
         let testsList = [
             ["H.V.", getStatus("b" + bay + "_hv")],
@@ -1250,7 +1431,6 @@ function previewData(){
             ["Short Ckt.", getStatus("b" + bay + "_short")],
             ["Burn In", getStatus("b" + bay + "_burn")]
         ];
-
         if (upsType === "2X") {
             testsList.push(["Booster Core 1", getStatus("b" + bay + "_booster_c1")]);
             testsList.push(["Booster Core 2", getStatus("b" + bay + "_booster_c2")]);
@@ -1259,179 +1439,121 @@ function previewData(){
             testsList.push(["Booster Core 2", getStatus("b" + bay + "_booster_c2")]);
             testsList.push(["Booster Core 3", getStatus("b" + bay + "_booster_c3")]);
         }
-
         testsList.push(["DC Component", getStatus("b" + bay + "_dc")]);
         testsList.push(["Data Save", getStatus("b" + bay + "_save")]);
         testsList.push(["480V/60Hz", getStatus("b" + bay + "_480")]);
 
-        output += addPreview(
-            "TEST BAY " + bay,
-            document.getElementById("serial" + bay).value,
-            "UPS Type",
-            upsType,
-            testsList,
-            document.getElementById("remark" + bay).value,
-            false
-        );
+        output += addPreview("CORE TEST BAY " + bay, document.getElementById("serial" + bay).value, "UPS Type", upsType, testsList, document.getElementById("remark" + bay).value, false);
     });
 
     for (let i = 1; i <= lvCount; i++) {
-        let lvType = getRadio("lv_ups_" + i);
-        let lvSerial = document.getElementById("lvSerial_" + i) ? document.getElementById("lvSerial_" + i).value : "";
-        let lvRemark = document.getElementById("lvRemark_" + i) ? document.getElementById("lvRemark_" + i).value : "";
-        let lvTests = [
-            ["Firmware", getStatus("lv" + i + "_firmware")],
-            ["L.V.", getStatus("lv" + i + "_lv")],
-            ["Hipot", getStatus("lv" + i + "_hipot")],
-            ["Offset Cal.", getStatus("lv" + i + "_offset")]
-        ];
         output += addPreview(
             "LV STATUS FOR CORE #" + i,
-            lvSerial,
+            document.getElementById("lvSerial_" + i)?.value || "",
             "UPS Type",
-            lvType,
-            lvTests,
-            lvRemark,
+            getRadio("lv_ups_" + i),
+            [
+                ["Firmware", getStatus("lv" + i + "_firmware")],
+                ["L.V.", getStatus("lv" + i + "_lv")],
+                ["Hipot", getStatus("lv" + i + "_hipot")],
+                ["Offset Cal.", getStatus("lv" + i + "_offset")]
+            ],
+            document.getElementById("lvRemark_" + i)?.value || "",
             true
         );
     }
 
     for (let c = 1; c <= coreFinishingCount; c++) {
-        let coreFinishingType = getRadio("coreFinishing_ups_" + c);
-        let coreFinishingSerial = document.getElementById("coreFinishingSerial_" + c) ? document.getElementById("coreFinishingSerial_" + c).value : "";
-        let coreFinishingRemark = document.getElementById("coreFinishingRemark_" + c) ? document.getElementById("coreFinishingRemark_" + c).value : "";
-        let coreFinishingTests = [
-            ["Finishing", getStatus("coreFinishing" + c + "_status")]
-        ];
         output += addPreview(
             "FINISHING STATUS FOR CORE #" + c,
-            coreFinishingSerial,
+            document.getElementById("coreFinishingSerial_" + c)?.value || "",
             "UPS Type",
-            coreFinishingType,
-            coreFinishingTests,
-            coreFinishingRemark,
+            getRadio("coreFinishing_ups_" + c),
+            [["Finishing", getStatus("coreFinishing" + c + "_status")]],
+            document.getElementById("coreFinishingRemark_" + c)?.value || "",
             true
         );
     }
+    return output;
+}
 
-    output += addPreview(
-        "STS TEST BAY 1",
-        document.getElementById("stsSerial1").value,
-        "UPS Rating",
-        getRadio("sts_rating1"),
-        [
-            ["Voltage Cal.", getStatus("sts1_voltage")],
-            ["Current Cal.", getStatus("sts1_current")],
-            ["Performance", getStatus("sts1_perf")],
-            ["Burn In", getStatus("sts1_burn")],
-            ["Data Save", getStatus("sts1_save")]
-        ],
-        document.getElementById("stsRemark1").value,
-        false
-    );
+function buildStsReport() {
+    let output = "";
+    output += addPreview("STS TEST BAY 1", document.getElementById("stsSerial1").value, "UPS Rating", getRadio("sts_rating1"), [
+        ["Voltage Cal.", getStatus("sts1_voltage")], ["Current Cal.", getStatus("sts1_current")], ["Performance", getStatus("sts1_perf")],
+        ["SNMP", getStatus("sts1_snmp")], ["EPO", getStatus("sts1_epo")], ["Backfeed", getStatus("sts1_backfeed")], ["Dry Contact", getStatus("sts1_dry_contact")]
+    ], document.getElementById("stsRemark1").value, false);
 
-    output += addPreview(
-        "STS HEATRUN TEST BAY 1",
-        document.getElementById("heatSerial1").value,
-        "UPS Rating",
-        getRadio("heat_rating1"),
-        [
-            ["Burn In", getStatus("heat1_burn")],
-            ["Data Save", getStatus("heat1_save")],
-            ["480V/60Hz", getStatus("heat1_480")]
-        ],
-        document.getElementById("heatRemark1").value,
-        false
-    );
+    output += addPreview("STS HEATRUN TEST BAY 1", document.getElementById("heatSerial1").value, "UPS Rating", getRadio("heat_rating1"), [
+        ["Burn In", getStatus("heat1_burn")], ["Data Save", getStatus("heat1_save")], ["480V/60Hz", getStatus("heat1_480")]
+    ], document.getElementById("heatRemark1").value, false);
 
-    output += addPreview(
-        "STS TEST BAY 2",
-        document.getElementById("stsSerial2").value,
-        "UPS Rating",
-        getRadio("sts2_rating"),
-        [
-            ["Voltage Cal.", getStatus("sts2_voltage")],
-            ["Current Cal.", getStatus("sts2_current")],
-            ["Performance", getStatus("sts2_perf")],
-            ["Burn In", getStatus("sts2_burn")],
-            ["Data Save", getStatus("sts2_save")]
-        ],
-        document.getElementById("stsRemark2").value,
-        false
-    );
+    output += addPreview("STS TEST BAY 2", document.getElementById("stsSerial2").value, "UPS Rating", getRadio("sts2_rating"), [
+        ["Voltage Cal.", getStatus("sts2_voltage")], ["Current Cal.", getStatus("sts2_current")], ["Performance", getStatus("sts2_perf")],
+        ["SNMP", getStatus("sts2_snmp")], ["EPO", getStatus("sts2_epo")], ["Backfeed", getStatus("sts2_backfeed")], ["Dry Contact", getStatus("sts2_dry_contact")]
+    ], document.getElementById("stsRemark2").value, false);
 
-    output += addPreview(
-        "STS HEATRUN TEST BAY 2",
-        document.getElementById("heatSerial2").value,
-        "UPS Rating",
-        getRadio("heat2_rating"),
-        [
-            ["Burn In", getStatus("heat2_burn")],
-            ["Data Save", getStatus("heat2_save")],
-            ["480V/60Hz", getStatus("heat2_480")]
-        ],
-        document.getElementById("heatRemark2").value,
-        false
-    );
+    output += addPreview("STS HEATRUN TEST BAY 2", document.getElementById("heatSerial2").value, "UPS Rating", getRadio("heat2_rating"), [
+        ["Burn In", getStatus("heat2_burn")], ["Data Save", getStatus("heat2_save")], ["480V/60Hz", getStatus("heat2_480")]
+    ], document.getElementById("heatRemark2").value, false);
 
     for (let j = 1; j <= stsLvCount; j++) {
-        let stslvRating = getRadio("stslv_rating_" + j);
-        let stslvSerial = document.getElementById("stslvSerial_" + j) ? document.getElementById("stslvSerial_" + j).value : "";
-        let stslvRemark = document.getElementById("stslvRemark_" + j) ? document.getElementById("stslvRemark_" + j).value : "";
-        let stslvTests = [
-            ["Firmware", getStatus("stslv" + j + "_firmware")],
-            ["L.V.", getStatus("stslv" + j + "_lv")],
-            ["Hipot", getStatus("stslv" + j + "_hipot")],
-            ["Offset Cal.", getStatus("stslv" + j + "_offset")]
-        ];
         output += addPreview(
             "LV STATUS FOR STS #" + j,
-            stslvSerial,
+            document.getElementById("stslvSerial_" + j)?.value || "",
             "UPS Rating",
-            stslvRating,
-            stslvTests,
-            stslvRemark,
+            getRadio("stslv_rating_" + j),
+            [
+                ["Firmware", getStatus("stslv" + j + "_firmware")],
+                ["L.V.", getStatus("stslv" + j + "_lv")],
+                ["Hipot", getStatus("stslv" + j + "_hipot")],
+                ["Offset Cal.", getStatus("stslv" + j + "_offset")]
+            ],
+            document.getElementById("stslvRemark_" + j)?.value || "",
             true
         );
     }
 
     for (let s = 1; s <= stsFinishingCount; s++) {
-        let stsFinishingRating = getRadio("stsFinishing_rating_" + s);
-        let stsFinishingSerial = document.getElementById("stsFinishingSerial_" + s) ? document.getElementById("stsFinishingSerial_" + s).value : "";
-        let stsFinishingRemark = document.getElementById("stsFinishingRemark_" + s) ? document.getElementById("stsFinishingRemark_" + s).value : "";
-        let stsFinishingTests = [
-            ["Finishing", getStatus("stsFinishing" + s + "_status")]
-        ];
         output += addPreview(
             "FINISHING STATUS FOR STS #" + s,
-            stsFinishingSerial,
+            document.getElementById("stsFinishingSerial_" + s)?.value || "",
             "UPS Rating",
-            stsFinishingRating,
-            stsFinishingTests,
-            stsFinishingRemark,
+            getRadio("stsFinishing_rating_" + s),
+            [["Finishing", getStatus("stsFinishing" + s + "_status")]],
+            document.getElementById("stsFinishingRemark_" + s)?.value || "",
             true
         );
     }
+    return output;
+}
 
-    document.getElementById("previewBox").innerText = output;
+function previewData() {
+    let formattedDate = formatDate(document.getElementById("date").value);
+    const sectionLine = activeSectionFilter === 'sts'
+        ? "*STS TEST BAY*"
+        : "*CORE TEST BAY*";
+
+    const body = activeSectionFilter === 'sts' ? buildStsReport() : buildCoreReport();
+    let output = "*DAILY TRINERGY STATUS*\n" + sectionLine + "\n*Date:* " + (formattedDate || "N/A") + "\n\n" + body;
+    document.getElementById("previewBox").innerText = output.trim();
+}
+
+function isEmptyPreviewText(text) {
+    return !text || text.trim() === "" || /^\*DAILY TRINERGY STATUS\*\n\*(?:CORE|STS) TEST BAY\*\n\*Date:\*\s+N\/A$/.test(text.trim());
 }
 
 function copyClipboard() {
     previewData();
-
     const text = document.getElementById("previewBox").innerText;
-    
-    if (!text || text.trim() === "" || text.trim() === "*DAILY TRINERGY STATUS*\n*Date:* N/A") {
+    if (isEmptyPreviewText(text)) {
         alert("Nothing to Copy! Please Enter Data First.");
         return;
     }
-
     if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-            alert("Copied Daily Trinergy Status to Clipboard.");
-        }).catch(() => {
-            fallbackCopyText(text);
-        });
+        navigator.clipboard.writeText(text)
+            .then(() => alert("Copied Daily Trinergy Status to Clipboard."))
+            .catch(() => fallbackCopyText(text));
     } else {
         fallbackCopyText(text);
     }
@@ -1439,56 +1561,35 @@ function copyClipboard() {
 
 function shareOnWhatsApp() {
     previewData();
-
     const text = document.getElementById("previewBox").innerText;
-    
-    if (!text || text.trim() === "" || text.trim() === "*DAILY TRINERGY STATUS*\n*Date:* N/A") {
+    if (isEmptyPreviewText(text)) {
         alert("Nothing to share! Please enter data first.");
         return;
     }
-
     const overlay = document.getElementById("loadingOverlay");
     overlay.classList.add("active");
-
     setTimeout(() => {
-        const encodedMessage = encodeURIComponent(text);
-        const whatsappURL = `https://wa.me/?text=${encodedMessage}`;
-        window.location.href = whatsappURL;
-
-        setTimeout(() => {
-            overlay.classList.remove("active");
-        }, 1000);
+        window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        setTimeout(() => overlay.classList.remove("active"), 1000);
     }, 400);
 }
 
 function fallbackCopyText(text) {
     const textArea = document.createElement("textarea");
     textArea.value = text;
-    
     textArea.setAttribute("readonly", "");
     textArea.setAttribute("inputmode", "none");
-    
     textArea.style.position = "absolute";
     textArea.style.left = "-9999px";
-    textArea.style.top = "0";
-
     document.body.appendChild(textArea);
-    
     textArea.focus({ preventScroll: true });
     textArea.select();
     textArea.setSelectionRange(0, 99999);
-
     try {
-        const successful = document.execCommand('copy');
-        if (successful) {
-            alert("Copied Daily Trinergy Status to Clipboard.");
-        } else {
-            alert("Unable to copy automatically. Please select text manually.");
-        }
-    } catch (err) {
+        alert(document.execCommand('copy') ? "Copied Daily Trinergy Status to Clipboard." : "Unable to copy automatically. Please select text manually.");
+    } catch {
         alert("Unable to copy. Please select text manually.");
     }
-
     document.body.removeChild(textArea);
 }
 </script>
